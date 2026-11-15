@@ -46,7 +46,7 @@ export function TrustSection() {
           <ul data-stagger className="mt-12 grid gap-4 sm:grid-cols-2">
             {trust.points.map((p, i) => (
               <li key={p.title} className={cx("lift p-6 md:p-7", tone[TONES[i % 4]].soft)}>
-                <span className={cx("inline-flex h-8 w-8 items-center justify-center font-mono text-xs font-medium", TONES[i % 4] === "red" || TONES[i % 4] === "green" ? cx(tone[TONES[i % 4]].solid, "text-white") : cx(tone[TONES[i % 4]].solid, "text-img-black"))}>
+                <span className={cx("inline-flex h-8 w-8 items-center justify-center font-mono text-xs font-medium", TONES[i % 4] === "red" ? cx(tone[TONES[i % 4]].solid, "text-white") : cx(tone[TONES[i % 4]].solid, "text-img-black"))}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-3 text-lg font-semibold">{p.title}</h3>

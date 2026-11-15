@@ -19,7 +19,7 @@ export function ProjectCard({ project, sizes = "(min-width: 768px) 33vw, 100vw" 
         <span aria-hidden="true">·</span>
         <span>{project.audience === "b2b" ? "Бизнес" : "Дом"}</span>
       </p>
-      <h3 className="mt-3 text-xl font-semibold tracking-[-0.01em] group-hover:text-img-green">{project.title}</h3>
+      <h3 className="mt-3 text-xl font-semibold tracking-[-0.01em] group-hover:text-img-green-ink">{project.title}</h3>
       <p className="mt-2 line-clamp-3 leading-relaxed text-img-grey-dark">{project.summary}</p>
       <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium">
         Вижте проекта

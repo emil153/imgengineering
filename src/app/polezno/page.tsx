@@ -45,7 +45,7 @@ export default function GuidesIndexPage() {
                   <Image src={g.hero.src} alt={g.hero.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
                 </div>
                 <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-img-grey-dark">Ръководство · {g.category}</p>
-                <h2 className="mt-3 text-balance text-2xl font-semibold leading-snug tracking-[-0.015em] group-hover:text-img-green">{g.title}</h2>
+                <h2 className="mt-3 text-balance text-2xl font-semibold leading-snug tracking-[-0.015em] group-hover:text-img-green-ink">{g.title}</h2>
                 <p className="mt-3 leading-relaxed text-img-grey-dark">{articles.find((a) => a.slug === g.slug)?.teaser}</p>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium">
                   Прочетете <ArrowIcon className="transition-transform group-hover:translate-x-0.5" />

@@ -140,7 +140,7 @@ export function ServicePageView({ service }: { service: ServicePage }) {
                     </li>
                   ))}
                 </ul>
-                <Link href={a.hub} className="group mt-8 inline-flex items-center gap-2 self-start border-b border-current pb-1 text-[15px] font-medium hover:text-img-green">
+                <Link href={a.hub} className="group mt-8 inline-flex items-center gap-2 self-start border-b border-current pb-1 text-[15px] font-medium hover:text-img-green-ink">
                   Всички решения {a.key === "b2c" ? "за дома" : "за бизнеса"}
                   <ArrowIcon className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
@@ -241,7 +241,7 @@ export function ServicePageView({ service }: { service: ServicePage }) {
                 <Link href={`/uslugi/${r.slug}/`} className={cx("group flex h-full items-start gap-5 p-6 transition-colors lg:p-7", tone[toneOf[r.discipline]].hoverSoft)}>
                   <ServiceIcon name={r.icon} className="h-8 w-8 shrink-0" />
                   <span className="flex-1">
-                    <span className="block text-lg font-semibold group-hover:text-img-green">{r.name}</span>
+                    <span className="block text-lg font-semibold group-hover:text-img-green-ink">{r.name}</span>
                     <span className="mt-1 block text-[15px] leading-relaxed text-img-grey-dark">{shortDescription(r.slug)}</span>
                   </span>
                   <ArrowIcon className="mt-1.5 transition-transform group-hover:translate-x-0.5" />

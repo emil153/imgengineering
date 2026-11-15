@@ -39,7 +39,7 @@ export default function QuotePage() {
             </p>
 
             <div className="mt-8 border-l-4 border-img-green bg-white p-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-img-green">Безплатно</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-img-green-ink">Безплатно</p>
               <p className="mt-1 text-lg font-semibold">{freeVisit.title}</p>
               <p className="mt-1 text-[15px] leading-relaxed text-img-grey-dark">За домове: отбележете го във формата. {freeVisit.condition}</p>
             </div>
@@ -58,12 +58,12 @@ export default function QuotePage() {
 
             <div className="mt-10">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-img-grey-dark">Предпочитате да се обадите?</p>
-              <a href={company.phone.href} data-event="click_to_call" data-location="quote_page" className="mt-3 inline-flex items-center gap-3 text-3xl font-semibold tracking-[-0.02em] hover:text-img-green">
+              <a href={company.phone.href} data-event="click_to_call" data-location="quote_page" className="mt-3 inline-flex items-center gap-3 text-3xl font-semibold tracking-[-0.02em] hover:text-img-green-ink">
                 <PhoneIcon className="h-6 w-6" />
                 {company.phone.display}
               </a>
               <p className="mt-2 text-img-grey-dark">{company.hours.display}</p>
-              <a href={`mailto:${company.email}`} className="mt-3 inline-block font-medium underline underline-offset-4 hover:text-img-green">
+              <a href={`mailto:${company.email}`} className="mt-3 inline-block font-medium underline underline-offset-4 hover:text-img-green-ink">
                 {company.email}
               </a>
             </div>

@@ -109,7 +109,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 <li key={s.slug} className="bg-white">
                   <Link href={`/uslugi/${s.slug}/`} className="group flex h-full items-center gap-5 p-6 transition-colors hover:bg-img-grey-light">
                     <ServiceIcon name={s.icon} className="h-8 w-8 shrink-0" />
-                    <span className="flex-1 text-lg font-semibold group-hover:text-img-green">{s.name}</span>
+                    <span className="flex-1 text-lg font-semibold group-hover:text-img-green-ink">{s.name}</span>
                     <ArrowIcon className="transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </li>

@@ -33,7 +33,7 @@ export function OfferBanner() {
           <Row hidden />
         </div>
       </div>
-      <span className="absolute inset-y-0 right-0 hidden items-center gap-2 bg-img-black px-4 text-[13px] font-semibold text-img-yellow transition-colors group-hover:bg-img-green group-hover:text-white sm:flex">
+      <span className="absolute inset-y-0 right-0 hidden items-center gap-2 bg-img-black px-4 text-[13px] font-semibold text-img-yellow transition-colors group-hover:bg-img-green group-hover:text-img-black sm:flex">
         Вижте офертата
         <svg aria-hidden="true" viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M3 10h13M11 5l5 5-5 5" />

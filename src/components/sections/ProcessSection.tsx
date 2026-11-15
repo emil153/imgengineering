@@ -30,7 +30,7 @@ export function ProcessSection({
               <span
                 className={cx(
                   "relative z-10 flex h-10 w-10 items-center justify-center font-mono text-xs font-medium transition-transform duration-300 group-hover:scale-110",
-                  i === 0 ? "bg-img-green text-white" : cx(tone[TONES[i % 4]].tint, "text-img-black"),
+                  i === 0 ? "bg-img-green text-img-black" : cx(tone[TONES[i % 4]].tint, "text-img-black"),
                 )}
               >
                 {String(i + 1).padStart(2, "0")}

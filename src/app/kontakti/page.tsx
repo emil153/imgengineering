@@ -56,7 +56,7 @@ export default function ContactPage() {
                 <div className="border-b border-black/15 py-5">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-img-grey-dark">Телефон</dt>
                   <dd className="mt-2">
-                    <a href={company.phone.href} data-event="click_to_call" data-location="contact_page" className="inline-flex items-center gap-3 text-3xl font-semibold tracking-[-0.02em] hover:text-img-green">
+                    <a href={company.phone.href} data-event="click_to_call" data-location="contact_page" className="inline-flex items-center gap-3 text-3xl font-semibold tracking-[-0.02em] hover:text-img-green-ink">
                       <PhoneIcon className="h-6 w-6" />
                       {company.phone.display}
                     </a>
@@ -65,7 +65,7 @@ export default function ContactPage() {
                 <div className="border-b border-black/15 py-5">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-img-grey-dark">Имейл</dt>
                   <dd className="mt-2">
-                    <a href={`mailto:${company.email}`} data-event="email_click" className="text-xl font-semibold underline-offset-4 hover:text-img-green hover:underline">
+                    <a href={`mailto:${company.email}`} data-event="email_click" className="text-xl font-semibold underline-offset-4 hover:text-img-green-ink hover:underline">
                       {company.email}
                     </a>
                   </dd>
@@ -85,7 +85,7 @@ export default function ContactPage() {
                     <p className="mt-3 text-[15px] text-img-grey-dark">
                       ЕИК {company.eik}. Седалище и адрес на управление: {company.registeredAddress.display}.
                     </p>
-                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex border-b border-current pb-0.5 text-[15px] font-medium hover:text-img-green">
+                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex border-b border-current pb-0.5 text-[15px] font-medium hover:text-img-green-ink">
                       Отворете в Google Maps<span className="sr-only"> (отваря се в нов прозорец)</span>
                     </a>
                   </dd>

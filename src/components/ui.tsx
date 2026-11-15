@@ -61,7 +61,7 @@ export function Eyebrow({ index, children, className }: { index?: string; childr
 type ButtonVariant = "primary" | "secondary" | "inverse" | "outline-inverse";
 
 const buttonStyles: Record<ButtonVariant, string> = {
-  primary: "bg-img-green text-white hover:bg-img-green-hover",
+  primary: "bg-img-green text-img-black hover:bg-img-green-hover",
   secondary: "border border-img-black text-img-black hover:bg-img-black hover:text-white",
   inverse: "bg-white text-img-black hover:bg-img-grey-light",
   "outline-inverse": "border border-white/40 text-white hover:border-white hover:bg-white hover:text-img-black",
@@ -108,7 +108,7 @@ export function ArrowLink({ href, children, className, ...rest }: { href: string
     <Link
       href={href}
       className={cx(
-        "group inline-flex items-center gap-2 border-b border-current pb-1 text-[15px] font-medium transition-colors hover:text-img-green",
+        "group inline-flex items-center gap-2 border-b border-current pb-1 text-[15px] font-medium transition-colors hover:text-img-green-ink",
         className,
       )}
       {...rest}

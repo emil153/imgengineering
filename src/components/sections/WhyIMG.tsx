@@ -29,7 +29,7 @@ export function WhyIMG() {
         <ol className="border-t border-black/15 lg:col-span-8">
           {principles.map((p, i) => (
             <li key={p.title} className="reveal group grid gap-4 border-b border-black/15 px-0 py-9 transition-colors hover:bg-white sm:grid-cols-[5rem_1fr] sm:px-4 md:py-12">
-              <span className="font-mono text-sm text-img-grey-dark transition-colors group-hover:text-img-green">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-sm text-img-grey-dark transition-colors group-hover:text-img-green-ink">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <h3 className="text-2xl font-semibold tracking-[-0.015em] md:text-3xl">{p.title}</h3>
                 <p className="mt-3 max-w-2xl text-lg leading-relaxed text-img-grey-dark">{p.text}</p>

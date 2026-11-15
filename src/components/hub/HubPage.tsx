@@ -106,7 +106,7 @@ export function HubPage({ hub }: { hub: Hub }) {
                   </div>
                   <div className="flex flex-1 flex-col p-6 lg:p-7">
                     <span className="font-mono text-xs text-img-grey-dark">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="mt-4 text-xl font-semibold tracking-[-0.01em] group-hover:text-img-green">{s.title}</h3>
+                    <h3 className="mt-4 text-xl font-semibold tracking-[-0.01em] group-hover:text-img-green-ink">{s.title}</h3>
                     <p className="mt-3 text-[15px] leading-relaxed text-img-grey-dark">{s.text}</p>
                     <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium">
                       Научете повече

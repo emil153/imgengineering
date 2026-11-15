@@ -34,7 +34,7 @@ export function ServicesSection() {
                     <ServiceIcon name={s.icon} className="h-8 w-8 text-img-black" />
                   </span>
                 </div>
-                <h3 className="mt-8 text-xl font-semibold tracking-[-0.01em] transition-colors group-hover:text-img-green">{s.name}</h3>
+                <h3 className="mt-8 text-xl font-semibold tracking-[-0.01em] transition-colors group-hover:text-img-green-ink">{s.name}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-img-grey-dark">{s.description}</p>
                 <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium">
                   Научете повече

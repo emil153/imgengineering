@@ -14,6 +14,7 @@ export function organizationSchema() {
     taxID: company.eik,
     identifier: { "@type": "PropertyValue", propertyID: "ЕИК", value: company.eik },
     url: company.url,
+    logo: `${company.url}/brand/img-logo-full.png`,
     foundingDate: String(company.foundingYear),
     telephone: company.phone.display,
     address: {

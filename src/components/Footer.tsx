@@ -14,7 +14,7 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-const linkClass = "transition-colors hover:text-img-green";
+const linkClass = "transition-colors hover:text-img-green-ink";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -34,7 +34,7 @@ export function Footer() {
       <div className="container-x grid gap-12 py-16 md:py-20 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Link href="/" aria-label="IMG Engineering, към началната страница" className="inline-block">
-            <Image src={logoFull} alt="" className="h-auto w-44" sizes="176px" />
+            <Image src={logoFull} alt="" className="h-auto w-52" sizes="208px" />
           </Link>
           <p className="mt-6 max-w-sm leading-relaxed text-img-grey-dark">{company.description}</p>
           <a

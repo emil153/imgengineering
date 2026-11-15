@@ -6,7 +6,7 @@ import { LogoWall } from "@/components/LogoWall";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { Eyebrow, PrototypeNote } from "@/components/ui";
-import { clients, company, partners, principles, services, teamPhoto } from "@/content/site";
+import { clients, company, partners, principles, services, aboutPhoto } from "@/content/site";
 import { JsonLd, organizationSchema } from "@/lib/structured-data";
 
 const title = "За нас";
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { absolute: `За нас | IMG Engineering` },
   description,
   alternates: { canonical: "/za-nas/" },
-  openGraph: { title, description, url: "/za-nas/", images: [{ url: teamPhoto.src }] },
+  openGraph: { title, description, url: "/za-nas/", images: [{ url: aboutPhoto.src }] },
 };
 
 const scope = [
@@ -53,7 +53,7 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-6">
             <div className="relative aspect-[3/2] overflow-hidden bg-img-grey-light">
-              <Image src={teamPhoto.src} alt={teamPhoto.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image src={aboutPhoto.src} alt={aboutPhoto.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
           </div>
         </div>

@@ -79,7 +79,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
               <ol className="mt-4 border-t border-black/15">
                 {guide.sections.map((s, i) => (
                   <li key={s.h2} className="border-b border-black/15">
-                    <a href={`#${anchor(i)}`} className="grid grid-cols-[2rem_1fr] py-3 text-[15px] hover:text-img-green">
+                    <a href={`#${anchor(i)}`} className="grid grid-cols-[2rem_1fr] py-3 text-[15px] hover:text-img-green-ink">
                       <span className="font-mono text-xs text-img-grey-dark">{String(i + 1).padStart(2, "0")}</span>
                       {s.h2}
                     </a>
@@ -140,7 +140,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
                 </a>
                 .
               </p>
-              <Link href={`${quoteHref}?usluga=${related[0]?.slug ?? "konsultatsiya"}`} className="group mt-5 inline-flex items-center gap-2 border-b border-current pb-1 font-medium hover:text-img-green">
+              <Link href={`${quoteHref}?usluga=${related[0]?.slug ?? "konsultatsiya"}`} className="group mt-5 inline-flex items-center gap-2 border-b border-current pb-1 font-medium hover:text-img-green-ink">
                 Изпратете запитване <ArrowIcon className="transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
@@ -159,7 +159,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
                 <li key={s.slug} className="bg-white">
                   <Link href={`/uslugi/${s.slug}/`} className="group flex h-full items-center gap-5 p-6 transition-colors hover:bg-img-grey-light">
                     <ServiceIcon name={s.icon} className="h-8 w-8 shrink-0" />
-                    <span className="flex-1 text-lg font-semibold group-hover:text-img-green">{s.name}</span>
+                    <span className="flex-1 text-lg font-semibold group-hover:text-img-green-ink">{s.name}</span>
                     <ArrowIcon className="transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </li>

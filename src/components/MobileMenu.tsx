@@ -110,7 +110,7 @@ export function MobileMenu({ items, quote, phone }: Props) {
               onClick={() => setOpen(false)}
               data-event="quote_cta_click"
               data-location="mobile_menu"
-              className="inline-flex min-h-12 items-center justify-center bg-img-green px-6 font-medium text-white"
+              className="inline-flex min-h-12 items-center justify-center bg-img-green px-6 font-medium text-img-black"
             >
               {quote.label}
             </Link>

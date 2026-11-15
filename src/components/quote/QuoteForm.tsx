@@ -181,7 +181,7 @@ export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете
   if (status.kind === "success") {
     return (
       <div role="status" className="border border-black/10 bg-white p-8 md:p-10">
-        <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center bg-img-green text-white">
+        <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center bg-img-green text-img-black">
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
@@ -199,7 +199,7 @@ export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете
           </a>{" "}
           ({company.hours.display.toLowerCase()}).
         </p>
-        <Link href="/" className="mt-8 inline-flex border-b border-current pb-1 font-medium hover:text-img-green">
+        <Link href="/" className="mt-8 inline-flex border-b border-current pb-1 font-medium hover:text-img-green-ink">
           Към началната страница
         </Link>
       </div>
@@ -268,7 +268,7 @@ export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете
             <span className="font-semibold">{offerLabel}</span>
           </p>
           {!fixedOffer && (
-            <button type="button" onClick={() => setOffer(null)} className="shrink-0 text-sm underline underline-offset-2 hover:text-img-green">
+            <button type="button" onClick={() => setOffer(null)} className="shrink-0 text-sm underline underline-offset-2 hover:text-img-green-ink">
               Премахни
             </button>
           )}
@@ -294,7 +294,7 @@ export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете
               key={o.value}
               className="flex cursor-pointer items-start gap-3 border border-black/25 p-4 transition-colors hover:border-black/50 has-[:checked]:border-img-green has-[:checked]:bg-img-green/5 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2"
             >
-              <input type="radio" name="audience" value={o.value} className="mt-1 h-4 w-4 accent-[#396039]" required />
+              <input type="radio" name="audience" value={o.value} className="mt-1 h-4 w-4 accent-[#476218]" required />
               <span>
                 <span className="block font-semibold">{o.title}</span>
                 <span className="block text-sm text-img-grey-dark">{o.text}</span>
@@ -404,7 +404,7 @@ export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете
 
       {/* 4. Free site visit / heating calculation (standing benefit) */}
       <label className="b2c-only mt-8 flex cursor-pointer items-start gap-3 border border-img-green/40 bg-img-green-soft p-4 transition-colors hover:border-img-green has-[:checked]:border-img-green has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2">
-        <input type="checkbox" name="freeVisit" defaultChecked={freeVisitDefault} className="mt-1 h-4 w-4 shrink-0 accent-[#396039]" />
+        <input type="checkbox" name="freeVisit" defaultChecked={freeVisitDefault} className="mt-1 h-4 w-4 shrink-0 accent-[#476218]" />
         <span>
           <span className="block font-semibold">Искам безплатен оглед или изчисление на отоплението</span>
           <span className="block text-sm text-img-grey-dark">{freeVisit.condition}</span>
@@ -414,12 +414,12 @@ export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете
       {/* 5. Privacy */}
       <div className="mt-8 border-t border-black/10 pt-6">
         <label className="flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed">
-          <input type="checkbox" name="marketingConsent" className="mt-1 h-4 w-4 shrink-0 accent-[#396039]" />
+          <input type="checkbox" name="marketingConsent" className="mt-1 h-4 w-4 shrink-0 accent-[#476218]" />
           <span>Съгласен/на съм да получавам информация за услуги и предложения на IMG Engineering по имейл. (по желание)</span>
         </label>
         <p className="mt-4 text-sm leading-relaxed text-img-grey-dark">
           Използваме данните ви само за да отговорим на запитването и да подготвим оферта. Повече информация в{" "}
-          <Link href="/poveritelnost/" className="underline underline-offset-2 hover:text-img-green">
+          <Link href="/poveritelnost/" className="underline underline-offset-2 hover:text-img-green-ink">
             Политиката за поверителност
           </Link>
           .
@@ -430,7 +430,7 @@ export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете
         type="submit"
         disabled={submitting}
         aria-disabled={submitting}
-        className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-3 bg-img-green px-8 text-base font-medium text-white transition-colors hover:bg-img-green-hover disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+        className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-3 bg-img-green px-8 text-base font-medium text-img-black transition-colors hover:bg-img-green-hover disabled:cursor-wait disabled:opacity-70 sm:w-auto"
       >
         {submitting ? (
           <>

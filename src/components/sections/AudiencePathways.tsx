@@ -54,10 +54,10 @@ export function AudiencePathways() {
                         href={l.href}
                         data-event="audience_route_select"
                         data-audience={a.key}
-                        className="group flex items-center justify-between gap-4 px-2 py-3.5 font-medium transition-colors hover:bg-white hover:text-img-green"
+                        className="group flex items-center justify-between gap-4 px-2 py-3.5 font-medium transition-colors hover:bg-white hover:text-img-green-ink"
                       >
                         {l.label}
-                        <ArrowIcon className="text-img-grey-dark transition-transform group-hover:translate-x-0.5 group-hover:text-img-green" />
+                        <ArrowIcon className="text-img-grey-dark transition-transform group-hover:translate-x-0.5 group-hover:text-img-green-ink" />
                       </Link>
                     </li>
                   ))}

@@ -21,7 +21,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className="relative py-2 font-medium text-img-grey-dark transition-colors hover:text-img-green aria-[current=page]:text-img-black aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-px aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-img-green"
+                className="relative py-2 font-medium text-img-grey-dark transition-colors hover:text-img-green-ink aria-[current=page]:text-img-black aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-px aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-img-green"
               >
                 {item.label}
                 {item.href === "/oferti/" && <span aria-hidden="true" className="absolute -right-2 top-1 h-1.5 w-1.5 rounded-full bg-img-red" />}

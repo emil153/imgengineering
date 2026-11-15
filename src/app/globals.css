@@ -7,7 +7,7 @@
  */
 @theme {
   --color-img-blue: #6ec1e4;
-  --color-img-green: #396039;
+  --color-img-green: #a9d75a; /* New brand green, client 15 Nov 2026 (was #396039). Fill colour: use black text on it. */
   --color-img-red: #da1a32;
   --color-img-yellow: #fcb900;
   --color-img-grey-dark: #54595f;
@@ -15,8 +15,11 @@
   --color-img-black: #000000;
   --color-img-white: #ffffff;
 
-  /* Interaction state derived from approved green (darker shade for hover only). */
-  --color-img-green-hover: #2c4b2c;
+  /* Interaction state for green fills (black text still passes AA). */
+  --color-img-green-hover: #97c544;
+  /* Text-safe shade of the brand green: #a9d75a fails contrast as text on white (1.7:1), this passes 6.9:1. */
+  --color-img-green-ink: #476218;
+  --color-img-green-ink-hover: #3b5214;
 
   /* Soft tints of the approved brand colors, for backgrounds behind text only (all pass AA with black/dark grey text). */
   --color-img-blue-soft: #e9f6fb;
@@ -25,8 +28,8 @@
   --color-img-red-tint: #f8ccd2;
   --color-img-yellow-soft: #fff6dd;
   --color-img-yellow-tint: #fee9a6;
-  --color-img-green-soft: #ebf1eb;
-  --color-img-green-tint: #c9d8c9;
+  --color-img-green-soft: #f3f9e8;
+  --color-img-green-tint: #dcefbb;
 
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -173,4 +176,10 @@ header[data-scrolled="true"] {
 }
 .quote-form:has(input[name="audience"][value="b2b"]:checked) .b2c-only {
   display: none;
+}
+
+/* On dark sections the text-safe green would be too dark: switch it to the bright brand green. */
+.on-dark {
+  --color-img-green-ink: var(--color-img-green);
+  --color-img-green-ink-hover: #c3e58a;
 }

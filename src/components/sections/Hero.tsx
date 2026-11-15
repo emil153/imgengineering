@@ -44,7 +44,7 @@ export function Hero() {
             className="mt-6 text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.1rem] xl:text-[4.6rem]"
           >
             {hero.title[0]} <span className="text-img-grey-dark">{hero.title[1].split(" ")[0]}</span>{" "}
-            <span className="text-img-green underline decoration-img-yellow decoration-[0.14em] underline-offset-[0.14em] [text-decoration-skip-ink:none]">
+            <span className="text-img-green-ink underline decoration-img-yellow decoration-[0.14em] underline-offset-[0.14em] [text-decoration-skip-ink:none]">
               {hero.title[1].split(" ").slice(1).join(" ")}
             </span>
           </h1>
@@ -87,7 +87,7 @@ export function Hero() {
               <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-img-grey-dark">{item.k}</dt>
               <dd className="mt-1.5 text-lg font-semibold md:text-xl">
                 {item.href ? (
-                  <a href={item.href} data-event="click_to_call" data-location="trust_bar" className="hover:text-img-green">
+                  <a href={item.href} data-event="click_to_call" data-location="trust_bar" className="hover:text-img-green-ink">
                     {item.v}
                   </a>
                 ) : (

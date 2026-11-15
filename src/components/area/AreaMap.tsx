@@ -27,7 +27,7 @@ export function AreaMap() {
       <div className="order-2 lg:order-1 lg:col-span-5">
         <ul className="flex flex-wrap gap-2" aria-label="Населени места в обслужвания район">
           <li>
-            <span className="inline-flex items-center gap-2 bg-img-green px-3 py-1.5 text-[15px] font-semibold text-white">София</span>
+            <span className="inline-flex items-center gap-2 bg-img-green px-3 py-1.5 text-[15px] font-semibold text-img-black">София</span>
           </li>
           {towns.map((t) => (
             <li key={t.name}>
@@ -102,7 +102,7 @@ export function AreaMap() {
             );
           })}
           <circle cx={C} cy={C} r="11" fill="var(--color-img-green)" />
-          <circle cx={C} cy={C} r="4" fill="white" />
+          <circle cx={C} cy={C} r="4" fill="black" />
           <text x={C + 16} y={C + 5} fontSize="16" fontWeight="600" className="fill-img-black" style={{ paintOrder: "stroke", stroke: "white", strokeWidth: 4 }}>
             София
           </text>

@@ -49,7 +49,7 @@ export function Header() {
             href={quoteHref}
             data-event="quote_cta_click"
             data-location="header"
-            className="hidden min-h-11 items-center bg-img-green px-5 text-[14px] font-medium text-white transition-colors hover:bg-img-green-hover lg:inline-flex"
+            className="hidden min-h-11 items-center bg-img-green px-5 text-[14px] font-medium text-img-black transition-colors hover:bg-img-green-hover lg:inline-flex"
           >
             Поискайте оферта
           </Link>
@@ -90,7 +90,7 @@ export function MobileActionBar() {
         href={quoteHref}
         data-event="quote_cta_click"
         data-location="mobile_bar"
-        className="flex min-h-14 items-center justify-center bg-img-green text-[15px] font-medium text-white"
+        className="flex min-h-14 items-center justify-center bg-img-green text-[15px] font-medium text-img-black"
       >
         Поискайте оферта
       </Link>

@@ -81,7 +81,7 @@ export default function ServicesIndexPage() {
                   </span>
                   <ServiceIcon name={s.icon} className="h-7 w-7" />
                 </div>
-                <h2 className="mt-4 text-xl font-semibold tracking-[-0.01em] group-hover:text-img-green">{s.name}</h2>
+                <h2 className="mt-4 text-xl font-semibold tracking-[-0.01em] group-hover:text-img-green-ink">{s.name}</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-img-grey-dark">{services.find((x) => x.slug === s.slug)?.description}</p>
                 <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium">
                   Научете повече
@@ -106,7 +106,7 @@ export default function ServicesIndexPage() {
                     <span className="mr-2 inline-block h-2 w-2 bg-img-green align-middle" aria-hidden="true" />
                     {h.eyebrow}
                   </span>
-                  <span className="mt-3 block text-xl font-semibold group-hover:text-img-green md:text-2xl">{h.title}</span>
+                  <span className="mt-3 block text-xl font-semibold group-hover:text-img-green-ink md:text-2xl">{h.title}</span>
                 </span>
                 <ArrowIcon className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
               </Link>

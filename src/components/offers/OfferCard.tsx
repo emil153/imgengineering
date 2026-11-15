@@ -14,7 +14,7 @@ export function OfferStatus({ offer }: { offer: Offer }) {
 
 function Check() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-img-green" fill="none" stroke="currentColor" strokeWidth="2.2">
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-img-green-ink" fill="none" stroke="currentColor" strokeWidth="2.2">
       <path d="M4 10.5l4 4 8-9" />
     </svg>
   );
@@ -29,14 +29,14 @@ export function OfferCard({ offer, compact = false, headingLevel = "h3" }: { off
       {offer.media && (
         <div className="relative aspect-[16/9] overflow-hidden">
           <Image src={offer.media.src} alt={offer.media.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-          <span className={cx("absolute left-0 top-4 px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em]", offer.tone === "yellow" || offer.tone === "blue" ? "bg-img-black text-white" : cx(t.solid, "text-white"))}>
+          <span className={cx("absolute left-0 top-4 px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em]", offer.tone === "yellow" || offer.tone === "blue" ? "bg-img-black text-white" : cx(t.solid, offer.tone === "green" ? "text-img-black" : "text-white"))}>
             {offer.badge}
           </span>
         </div>
       )}
       <div className="flex flex-1 flex-col p-6 md:p-7">
         {!offer.media && (
-          <span className={cx("self-start px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em]", offer.tone === "yellow" || offer.tone === "blue" ? "bg-img-black text-white" : cx(t.solid, "text-white"))}>
+          <span className={cx("self-start px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em]", offer.tone === "yellow" || offer.tone === "blue" ? "bg-img-black text-white" : cx(t.solid, offer.tone === "green" ? "text-img-black" : "text-white"))}>
             {offer.badge}
           </span>
         )}
@@ -65,7 +65,7 @@ export function OfferCard({ offer, compact = false, headingLevel = "h3" }: { off
         )}
         {!compact && (
           <details className="mt-5 border-t border-black/10 pt-4 text-sm text-img-grey-dark">
-            <summary className="cursor-pointer font-medium text-img-black hover:text-img-green">Условия</summary>
+            <summary className="cursor-pointer font-medium text-img-black hover:text-img-green-ink">Условия</summary>
             <ul className="mt-2 space-y-1.5">
               {offer.conditions.map((c) => (
                 <li key={c}>{c}</li>
@@ -79,7 +79,7 @@ export function OfferCard({ offer, compact = false, headingLevel = "h3" }: { off
             href={offerQuoteHref(offer)}
             data-event="offer_cta_click"
             data-offer={offer.slug}
-            className="inline-flex min-h-11 items-center gap-3 bg-img-black px-5 text-[15px] font-medium text-white transition-colors hover:bg-img-green"
+            className="inline-flex min-h-11 items-center gap-3 bg-img-black px-5 text-[15px] font-medium text-white transition-colors hover:bg-img-green hover:text-img-black"
           >
             Възползвайте се
             <ArrowIcon className="transition-transform group-hover:translate-x-0.5" />

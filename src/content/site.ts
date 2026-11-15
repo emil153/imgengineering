@@ -126,12 +126,20 @@ export const hero = {
   },
 };
 
-/** Authentic IMG Engineering team photo (company jacket visible). */
+/** Homepage team photo (client, 15 Nov 2026): two technicians installing a heat pump. Cropped to the previous 3:2 slot. */
 export const teamPhoto: Media = {
-  src: "/images/ekip-img-engineering-montazh.webp",
-  width: 1020,
-  height: 680,
-  alt: "Техник на IMG Engineering по време на монтаж на отоплително тяло",
+  src: "/images/ekip-montazh-termopompa-dvama.webp",
+  width: 574,
+  height: 383,
+  alt: "Двама техници на IMG Engineering монтират външното тяло на термопомпа въздух-вода",
+};
+
+/** За нас hero photo (client, 15 Nov 2026). */
+export const aboutPhoto: Media = {
+  src: "/images/za-nas-tehnik-img-bojler.webp",
+  width: 765,
+  height: 510,
+  alt: "Техник на IMG Engineering до монтиран бойлер и отоплителна инсталация",
 };
 
 export const trust = {
@@ -184,10 +192,10 @@ export const audiences: Audience[] = [
     cta: { label: "Решения за дома", href: "/za-doma/" },
     mediaLabel: "Жилищен обект",
     media: {
-      src: "/images/podovo-otoplenie-montazh.webp",
-      width: 1600,
-      height: 900,
-      alt: "Монтаж на водно подово отопление в жилищно помещение, преди полагане на замазката",
+      src: "/images/dom-termopompa-samsung-kashta.webp",
+      width: 574,
+      height: 323,
+      alt: "Термопомпа въздух-вода, монтирана до входа на къща",
     },
   },
   {

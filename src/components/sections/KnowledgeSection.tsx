@@ -25,7 +25,7 @@ export function KnowledgeSection() {
                   <span className="border border-black/20 px-2 py-0.5">Ръководство</span>
                 </p>
                 <span aria-hidden="true" className={cx("mt-8 block h-1 w-10 transition-all duration-300 group-hover:w-20", tone[tones[i % 3]].solid)} />
-                <h3 className="mt-5 text-balance text-2xl font-semibold leading-snug tracking-[-0.015em] group-hover:text-img-green">{a.title}</h3>
+                <h3 className="mt-5 text-balance text-2xl font-semibold leading-snug tracking-[-0.015em] group-hover:text-img-green-ink">{a.title}</h3>
                 <p className="mt-3 leading-relaxed text-img-grey-dark">{a.teaser}</p>
                 <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium">
                   Прочетете

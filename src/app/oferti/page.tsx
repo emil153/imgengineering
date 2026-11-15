@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: { title: "Водно подово отопление от 22 € / m²", description, url: "/oferti/", images: [{ url: "/images/dom-podovo-otoplenie-kragove.webp" }] },
 };
 
-function Check({ className = "text-img-green" }: { className?: string }) {
+function Check({ className = "text-img-green-ink" }: { className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" className={cx("mt-1 h-5 w-5 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="2.2">
       <path d="M4 10.5l4 4 8-9" />
@@ -56,7 +56,7 @@ export default function OffersPage() {
             )}
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-img-grey-dark">{offer.lead}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href={offerQuoteHref(offer)} data-event="offer_cta_click" data-offer={offer.slug} className="group inline-flex min-h-12 items-center justify-center gap-3 bg-img-green px-6 font-medium text-white transition-colors hover:bg-img-green-hover">
+              <Link href={offerQuoteHref(offer)} data-event="offer_cta_click" data-offer={offer.slug} className="group inline-flex min-h-12 items-center justify-center gap-3 bg-img-green px-6 font-medium text-img-black transition-colors hover:bg-img-green-hover">
                 Поискайте оферта за вашия обект
                 <ArrowIcon className="transition-transform group-hover:translate-x-1" />
               </Link>
@@ -117,7 +117,7 @@ export default function OffersPage() {
             <div className="lg:sticky lg:top-32">
               <Eyebrow index="02">Безплатно</Eyebrow>
               <h2 id="free-visit-title" className="mt-5 text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-5xl">
-                <span className="text-img-green">Безплатен оглед</span> или изчисление на отоплението.
+                <span className="text-img-green-ink">Безплатен оглед</span> или изчисление на отоплението.
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-img-grey-dark">{freeVisit.text}</p>
               <ul className="mt-8 space-y-3">
