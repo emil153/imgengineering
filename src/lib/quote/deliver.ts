@@ -124,10 +124,22 @@ async function sendWebhook(lead: Lead): Promise<ChannelResult | null> {
   const url = env("QUOTE_WEBHOOK_URL");
   if (!url) return null;
   try {
+    const props = lead.audience === "b2b" ? PROPERTY_OPTIONS_B2B : PROPERTY_OPTIONS_B2C;
+    // Readable Bulgarian labels next to the codes, so a Google Sheet or CRM needs no mapping.
+    const labels = {
+      audience: lead.audience === "b2b" ? "Бизнес обект" : "Дом",
+      service: labelOf(SERVICE_OPTIONS, lead.service),
+      propertyType: lead.propertyType ? labelOf(props, lead.propertyType) : null,
+      offer: lead.offer ? labelOf(OFFER_OPTIONS, lead.offer) : null,
+    };
+    const headers: Record<string, string> = { "content-type": "application/json" };
+    // Optional shared secret: the Make.com scenario can filter out requests that do not carry it.
+    const secret = env("QUOTE_WEBHOOK_SECRET");
+    if (secret) headers["x-img-webhook-secret"] = secret;
     const res = await fetch(url, {
       method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ type: "quote_request", ...lead }),
+      headers,
+      body: JSON.stringify({ type: "quote_request", ...lead, labels, receivedAtSofia: new Date(lead.receivedAt).toLocaleString("bg-BG", { timeZone: "Europe/Sofia" }) }),
       signal: AbortSignal.timeout(10_000),
     });
     return { channel: "webhook", ok: res.ok, status: res.status, error: res.ok ? undefined : `HTTP ${res.status}` };
