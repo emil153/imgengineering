@@ -49,3 +49,18 @@ export const seriesFeatures = [
   { title: "Работи до −25 °C", text: "Работен диапазон на външната температура от −25 до +43 °C." },
   { title: "Енергиен клас A+++", text: "При 35 °C (подово отопление) за всички модели." },
 ];
+
+/** Product photos (client supplied, 3 Dec 2026; manufacturer renders of the series, same casing for all six models). */
+export const heroPhoto = { src: "/images/oferti/igarden-r290-otpred.webp", width: 531, height: 501, alt: "Термопомпа въздух-вода iGarden R290, външно тяло отпред" };
+export const gallery = [
+  { src: "/images/oferti/igarden-r290-otzad.webp", width: 609, height: 536, alt: "Термопомпа iGarden R290, изглед отпред и отстрани с топлообменника" },
+  { src: "/images/oferti/igarden-r290-zad.webp", width: 637, height: 501, alt: "Термопомпа iGarden R290, страничен изглед" },
+  { src: "/images/oferti/igarden-r290-izhod.webp", width: 534, height: 524, alt: "Термопомпа iGarden R290, изглед отзад с топлообменника" },
+];
+export const controllerPhoto = { src: "/images/oferti/igarden-kontroler.webp", width: 734, height: 447, alt: "Цветен сензорен контролер за стена на термопомпа iGarden" };
+
+/** How the series is controlled (partner product page, checked 3 Dec 2026). Nothing beyond what the page states. */
+export const control = [
+  { title: "Цветен сензорен контролер", text: "Монтира се на стената в дома. От него задавате температурата и режима на работа." },
+  { title: "Приложение iGarden", text: "Управление от телефона с приложението iGarden, което е на български език." },
+];

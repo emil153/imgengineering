@@ -28,6 +28,8 @@ export type Offer = {
   tone: "red" | "blue" | "yellow" | "green";
   /** Dedicated landing page, when the offer has one. */
   page?: string;
+  /** "contain" for product renders on a plain background (no cropping). Default: cover. */
+  mediaFit?: "cover" | "contain";
 };
 
 /**
@@ -63,6 +65,7 @@ export const offers: Offer[] = [
     audience: "b2c",
     season: "heating",
     service: "podovo-otoplenie",
+    page: "/oferti/podovo-otoplenie/",
     media: { src: "/images/dom-podovo-otoplenie-kragove.webp", width: 1200, height: 900, alt: "Кръгове на водно подово отопление върху системни плочи" },
     tone: "red",
   },
@@ -91,6 +94,8 @@ export const offers: Offer[] = [
     service: "termopompi",
     tone: "blue",
     page: "/oferti/termopompi-igarden/",
+    media: { src: "/images/oferti/igarden-r290-otzad.webp", width: 609, height: 536, alt: "Термопомпа въздух-вода iGarden R290" },
+    mediaFit: "contain",
   },
 ];
 

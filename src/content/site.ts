@@ -95,7 +95,7 @@ export const clients: LogoItem[] = [
 
 export type Media = { src: string; width: number; height: number; alt: string; stock?: boolean };
 
-export type NavItem = { label: string; href: string };
+export type NavItem = { label: string; href: string; note?: string; children?: NavItem[] };
 
 export const mainNav: NavItem[] = [
   { label: "Начало", href: "/" },
@@ -103,7 +103,15 @@ export const mainNav: NavItem[] = [
   { label: "За бизнеса", href: "/za-biznesa/" },
   { label: "Услуги", href: "/uslugi/" },
   { label: "Проекти", href: "/proekti/" },
-  { label: "Оферти", href: "/oferti/" },
+  {
+    label: "Оферти",
+    href: "/oferti/",
+    // Keep in step with the active offers in offers.ts.
+    children: [
+      { label: "Подово отопление от 22 € / m²", href: "/oferti/podovo-otoplenie/", note: "Доставка и монтаж, без ДДС" },
+      { label: "Термопомпи iGarden с −25%", href: "/oferti/termopompi-igarden/", note: "6 модела, 3 години гаранция" },
+    ],
+  },
   { label: "Полезно", href: "/polezno/" },
   { label: "За нас", href: "/za-nas/" },
   { label: "Контакти", href: "/kontakti/" },

@@ -100,6 +100,23 @@ export function MobileMenu({ items, quote, phone }: Props) {
                     <span className="w-6 font-mono text-xs text-img-grey-dark">{String(i + 1).padStart(2, "0")}</span>
                     <span className="group-aria-[current=page]/link:border-b-2 group-aria-[current=page]/link:border-img-green">{item.label}</span>
                   </Link>
+                  {item.children?.length ? (
+                    <ul className="-mt-1 mb-4 ml-10 space-y-1 border-l-2 border-img-green pl-4">
+                      {item.children.map((c) => (
+                        <li key={c.href}>
+                          <Link
+                            href={c.href}
+                            aria-current={c.href === currentPath ? "page" : undefined}
+                            onClick={() => setOpen(false)}
+                            className="block py-2 text-lg font-medium aria-[current=page]:text-img-green-ink"
+                          >
+                            {c.label}
+                            {c.note && <span className="block text-sm font-normal text-img-grey-dark">{c.note}</span>}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               );
             })}

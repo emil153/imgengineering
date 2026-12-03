@@ -28,7 +28,7 @@ export function Hero() {
         <div className="flex flex-col justify-center lg:col-span-6">
           {offer && (
             <Link
-              href="/oferti/"
+              href={offer.page ?? "/oferti/"}
               data-event="offer_cta_click"
               data-location="hero_chip"
               className="group mb-8 inline-flex items-center gap-3 self-start bg-img-yellow-soft py-1.5 pl-1.5 pr-4 text-[14px] transition-colors hover:bg-img-yellow"

@@ -5,7 +5,7 @@ import { ModelEnquiryLink } from "@/components/offers/ModelEnquiryLink";
 import { QuoteForm } from "@/components/quote/QuoteForm";
 import { ArrowIcon, Eyebrow, PhoneIcon, cx } from "@/components/ui";
 import { getOffer } from "@/content/offers";
-import { DISCOUNT, eur, heatPumps, phaseLabel, promoPrice, seriesFeatures } from "@/content/promo-igarden";
+import { DISCOUNT, control, controllerPhoto, eur, gallery, heatPumps, heroPhoto, phaseLabel, promoPrice, seriesFeatures } from "@/content/promo-igarden";
 import { company } from "@/content/site";
 import { JsonLd } from "@/lib/structured-data";
 
@@ -74,7 +74,7 @@ function schema() {
 }
 
 export default function HeatPumpOfferPage() {
-  const heroImage = heatPumps.find((m) => m.image)?.image;
+  const heroImage = heroPhoto;
   return (
     <>
       <JsonLd data={schema()} />
@@ -115,8 +115,9 @@ export default function HeatPumpOfferPage() {
           </div>
           <div className="lg:col-span-5">
             {heroImage ? (
-              <div className="relative aspect-square overflow-hidden bg-white shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)]">
-                <Image src={heroImage.src} alt="Термопомпа въздух-вода iGarden R290, външно тяло" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain p-6" />
+              <div className="relative">
+                <Image src={heroImage.src} alt={heroImage.alt} width={heroImage.width} height={heroImage.height} priority sizes="(min-width: 1024px) 40vw, 90vw" className="mx-auto h-auto w-full max-w-[520px] drop-shadow-[0_30px_40px_rgb(0_0_0/0.18)]" />
+                <span className="absolute right-0 top-4 bg-img-red px-4 py-2 text-2xl font-semibold text-white md:text-3xl">−{pct}</span>
               </div>
             ) : (
               <dl className="grid grid-cols-2 gap-px bg-black/10 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.35)]">
@@ -196,6 +197,20 @@ export default function HeatPumpOfferPage() {
         </div>
       </section>
 
+      {/* Gallery */}
+      <section aria-label="Снимки на термопомпата" className="pb-16 md:pb-24">
+        <div className="container-x">
+          <ul className="grid gap-4 sm:grid-cols-3">
+            {gallery.map((g) => (
+              <li key={g.src} className="flex aspect-[4/3] items-center justify-center bg-img-blue-soft p-6">
+                <Image src={g.src} alt={g.alt} width={g.width} height={g.height} sizes="(min-width: 640px) 30vw, 90vw" className="h-full w-auto object-contain" />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-img-grey-dark">Снимките са на серията. Шестте модела са в еднакъв корпус.</p>
+        </div>
+      </section>
+
       {/* Shared features */}
       <section aria-labelledby="features-title" className="bg-img-blue-soft py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-12">
@@ -219,12 +234,38 @@ export default function HeatPumpOfferPage() {
         </div>
       </section>
 
+      {/* Control */}
+      <section aria-labelledby="control-title" className="py-16 md:py-24">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Eyebrow index="03">Управление</Eyebrow>
+            <h2 id="control-title" className="mt-5 text-balance text-3xl font-semibold tracking-[-0.02em] md:text-[2.75rem]">
+              От стената или от телефона
+            </h2>
+            <ul className="mt-8 space-y-5">
+              {control.map((c) => (
+                <li key={c.title} className="flex gap-3">
+                  <Check />
+                  <span>
+                    <span className="block text-lg font-semibold">{c.title}</span>
+                    <span className="mt-1 block leading-relaxed text-img-grey-dark">{c.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-7">
+            <Image src={controllerPhoto.src} alt={controllerPhoto.alt} width={controllerPhoto.width} height={controllerPhoto.height} sizes="(min-width: 1024px) 55vw, 100vw" className="h-auto w-full bg-[#f7f7f7]" />
+          </div>
+        </div>
+      </section>
+
       {/* Enquiry: call or form */}
       <section id="zapitvane" aria-labelledby="enquiry-title" className="scroll-mt-28 py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <Eyebrow index="03">Запитване</Eyebrow>
+              <Eyebrow index="04">Запитване</Eyebrow>
               <h2 id="enquiry-title" className="mt-5 text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-5xl">
                 Обадете се или <span className="text-img-green-ink">изпратете запитване</span>.
               </h2>

@@ -10,7 +10,7 @@ export function OffersTeaser() {
     <section aria-labelledby="offers-teaser-title" className="py-20 md:py-24">
       <div className="container-x">
         <SectionHeader index="01" eyebrow="Актуално" title="Оферта и безплатен оглед." id="offers-teaser-title">
-          <ArrowLink href="/oferti/">Вижте офертата</ArrowLink>
+          <ArrowLink href="/oferti/">Всички оферти</ArrowLink>
         </SectionHeader>
         <div data-stagger className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
           {headline && <OfferCard offer={headline} compact />}

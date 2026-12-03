@@ -28,7 +28,7 @@ export function OfferCard({ offer, compact = false, headingLevel = "h3" }: { off
     <article className={cx("lift group flex h-full flex-col", t.soft)}>
       {offer.media && (
         <div className="relative aspect-[16/9] overflow-hidden">
-          <Image src={offer.media.src} alt={offer.media.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+          <Image src={offer.media.src} alt={offer.media.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className={cx("transition-transform duration-500 group-hover:scale-[1.04]", offer.mediaFit === "contain" ? "object-contain p-6" : "object-cover")} />
           <span className={cx("absolute left-0 top-4 px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em]", offer.tone === "yellow" || offer.tone === "blue" ? "bg-img-black text-white" : cx(t.solid, offer.tone === "green" ? "text-img-black" : "text-white"))}>
             {offer.badge}
           </span>
