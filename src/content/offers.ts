@@ -26,6 +26,8 @@ export type Offer = {
   service?: string;
   media?: Media;
   tone: "red" | "blue" | "yellow" | "green";
+  /** Dedicated landing page, when the offer has one. */
+  page?: string;
 };
 
 /**
@@ -63,6 +65,32 @@ export const offers: Offer[] = [
     service: "podovo-otoplenie",
     media: { src: "/images/dom-podovo-otoplenie-kragove.webp", width: 1200, height: 900, alt: "Кръгове на водно подово отопление върху системни плочи" },
     tone: "red",
+  },
+  {
+    // Client request, 3 Dec 2026. Prices supplied by the client (without VAT, unit only); specs from partner ORENDA THERM product pages.
+    slug: "termopompi-igarden-25",
+    status: "confirmed",
+    title: "−25% на термопомпи iGarden R290",
+    banner: "−25% на термопомпи въздух-вода iGarden R290",
+    bannerDetails: ["6 модела от 11 до 16 kW", "3 години гаранция", "До изчерпване на количествата"],
+    badge: "−25%",
+    price: { prefix: "от", value: "3 298,50 €", unit: "", note: "без ДДС, цена на агрегата" },
+    lead: "Моноблок термопомпи въздух-вода за отопление и охлаждане, с природен хладилен агент R290 и вода до 75 °C. Подходящи за подово отопление и радиатори.",
+    includes: [
+      "25% отстъпка от цената на агрегата",
+      "6 модела: 11, 13 и 16 kW, монофазни и трифазни",
+      "3 години гаранция",
+    ],
+    conditions: [
+      "Цените са без ДДС.",
+      "Цената е за самия агрегат. Монтажът и материалите се изчисляват според обекта и се посочват в индивидуалната оферта.",
+    ],
+    validity: "До изчерпване на количествата.",
+    audience: "all",
+    season: "heating",
+    service: "termopompi",
+    tone: "blue",
+    page: "/oferti/termopompi-igarden/",
   },
 ];
 

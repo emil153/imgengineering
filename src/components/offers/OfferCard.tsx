@@ -76,12 +76,12 @@ export function OfferCard({ offer, compact = false, headingLevel = "h3" }: { off
         )}
         <div className="mt-auto pt-6">
           <Link
-            href={offerQuoteHref(offer)}
+            href={offer.page ?? offerQuoteHref(offer)}
             data-event="offer_cta_click"
             data-offer={offer.slug}
             className="inline-flex min-h-11 items-center gap-3 bg-img-black px-5 text-[15px] font-medium text-white transition-colors hover:bg-img-green hover:text-img-black"
           >
-            Възползвайте се
+            {offer.page ? "Вижте офертата" : "Възползвайте се"}
             <ArrowIcon className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>

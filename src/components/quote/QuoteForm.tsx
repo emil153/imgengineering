@@ -93,9 +93,11 @@ type QuoteFormProps = {
   submitLabel?: string;
   /** Pre-tick the free site visit / heating calculation box. URL ?ogled=1 also works. */
   freeVisitDefault?: boolean;
+  /** Pre-select a service (e.g. "termopompi" on the heat pump offer page). URL ?usluga= wins. */
+  serviceDefault?: string;
 };
 
-export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете запитване", freeVisitDefault = false }: QuoteFormProps = {}) {
+export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете запитване", freeVisitDefault = false, serviceDefault }: QuoteFormProps = {}) {
   const formRef = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
@@ -120,9 +122,14 @@ export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете
     if (q.get("ogled") === "1") (form.elements.namedItem("freeVisit") as HTMLInputElement).checked = true;
     // The free visit is for homes only, so asking for it pre-selects "Дом".
     if (!audience && (freeVisitDefault || q.get("ogled") === "1")) (form.querySelector('input[name="audience"][value="b2c"]') as HTMLInputElement | null)?.click();
+    // ?model=iGXC11 (offer pages): start the description with the chosen model. Only safe characters are accepted.
+    const model = q.get("model");
+    const msg = form.elements.namedItem("message") as HTMLTextAreaElement;
+    if (model && /^[A-Za-z0-9-]{2,20}$/.test(model) && !msg.value) msg.value = `Интересувам се от модел iGarden ${model}.`;
     const usluga = q.get("usluga");
-    if (usluga && SERVICE_OPTIONS.some((o) => o.value === usluga)) (form.elements.namedItem("service") as HTMLSelectElement).value = usluga;
-  }, [fixedOffer, freeVisitDefault]);
+    const svc = usluga ?? serviceDefault;
+    if (svc && SERVICE_OPTIONS.some((o) => o.value === svc)) (form.elements.namedItem("service") as HTMLSelectElement).value = svc;
+  }, [fixedOffer, freeVisitDefault, serviceDefault]);
 
   const onFirstInteraction = () => {
     if (started.current) return;

@@ -6,17 +6,18 @@ import { QuoteForm } from "@/components/quote/QuoteForm";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { ArrowIcon, Eyebrow, cx, tone } from "@/components/ui";
 import { currentSeasonKey, freeVisit, getOffer, offerQuoteHref, seasons } from "@/content/offers";
+import { eur, heatPumps, promoPrice } from "@/content/promo-igarden";
 
 export const revalidate = 86400; // daily, so the highlighted season follows the calendar
 
 const description =
-  "Водно подово отопление от 22 € / m² без ДДС с тръба HERZ 16 × 2, подложка SPS 200, доставка и монтаж. Безплатен оглед или изчисление на отоплението.";
+  "Водно подово отопление от 22 € / m² без ДДС с доставка и монтаж. −25% на термопомпи iGarden R290. Безплатен оглед или изчисление на отоплението.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Оферта: подово отопление от 22 € / m² | IMG Engineering" },
+  title: { absolute: "Оферти: подово отопление от 22 € / m² и −25% на термопомпи | IMG Engineering" },
   description,
   alternates: { canonical: "/oferti/" },
-  openGraph: { title: "Водно подово отопление от 22 € / m²", description, url: "/oferti/", images: [{ url: "/images/dom-podovo-otoplenie-kragove.webp" }] },
+  openGraph: { title: "Актуални оферти на IMG Engineering", description, url: "/oferti/", images: [{ url: "/images/dom-podovo-otoplenie-kragove.webp" }] },
 };
 
 function Check({ className = "text-img-green-ink" }: { className?: string }) {
@@ -72,6 +73,30 @@ export default function OffersPage() {
               </div>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* Second offer: heat pump promotion, with its own page */}
+      <section aria-labelledby="hp-promo-title" className="bg-img-black text-white on-dark">
+        <div className="container-x flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-12">
+          <div>
+            <span className="bg-img-red px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-white">Промоция · −25%</span>
+            <h2 id="hp-promo-title" className="mt-5 text-balance text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
+              Термопомпи iGarden R290 с 25% отстъпка
+            </h2>
+            <p className="mt-3 text-lg text-white/80">
+              6 модела от 11 до 16 kW, от {eur(Math.min(...heatPumps.map(promoPrice)))} без ДДС. 3 години гаранция. До изчерпване на количествата.
+            </p>
+          </div>
+          <Link
+            href="/oferti/termopompi-igarden/"
+            data-event="offer_cta_click"
+            data-offer="termopompi-igarden-25"
+            className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-img-green px-6 font-semibold text-img-black transition-colors hover:bg-img-green-hover"
+          >
+            Вижте моделите и цените
+            <ArrowIcon className="transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </section>
 

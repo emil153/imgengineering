@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/uslugi/",
     ...servicePages.map((s) => `/uslugi/${s.slug}/`),
     "/oferti/",
+    "/oferti/termopompi-igarden/",
     "/proekti/",
     ...projects.map((p) => `/proekti/${p.slug}/`),
     "/polezno/",
