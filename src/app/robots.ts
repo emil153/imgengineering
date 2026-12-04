@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
+import { indexable } from "@/lib/launch";
 
 export const dynamic = "force-static";
 
-/** PROTOTYPE: disallow everything. At launch: rules { allow: "/", disallow: "/api/" } (sitemap line stays). */
+/** Before launch: disallow everything. With SITE_INDEXABLE=true (production): allow all but the form API. */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", disallow: "/" },
+    rules: indexable ? { userAgent: "*", allow: "/", disallow: "/api/" } : { userAgent: "*", disallow: "/" },
     sitemap: "https://imgengi.com/sitemap.xml",
   };
 }

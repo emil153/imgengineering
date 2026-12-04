@@ -1,4 +1,5 @@
 import { OFFER_OPTIONS, PROPERTY_OPTIONS_B2B, PROPERTY_OPTIONS_B2C, SERVICE_OPTIONS, labelOf, type QuoteData } from "./schema";
+import { company } from "@/content/site";
 
 /**
  * Lead delivery. Two independent channels, both configured only through environment variables:
@@ -106,7 +107,7 @@ async function sendConfirmation(lead: Lead): Promise<ChannelResult | null> {
   const html = `<!doctype html><html lang="bg"><body style="margin:0;padding:24px;font:15px/1.6 Arial,sans-serif;color:#000">
 <p>Здравейте, ${esc(lead.name)},</p>
 <p>Благодарим ви за запитването. Получихме го и наш специалист ще се свърже с вас, за да уточни детайлите.</p>
-<p>Ако искате да добавите информация, отговорете на този имейл или се обадете на 0700 14 400 (понеделник – петък, 8:30 – 17:30).</p>
+<p>Ако искате да добавите информация, отговорете на този имейл или се обадете на ${esc(company.phone.display)} (понеделник – петък, 8:30 – 17:30).</p>
 <p>Поздрави,<br>IMG Engineering</p>
 <p style="font-size:12px;color:#54595f">Номер на запитването: ${esc(lead.id)}</p></body></html>`;
   const r = await brevoSend({

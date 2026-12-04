@@ -29,7 +29,8 @@ export const company = {
   }, // Seat and registered address, supplied by client 3 Nov 2026. Office stays ул. Ладога.
   foundingYear: 1995, // Confirmed by client, 2 Nov 2026.
   url: "https://imgengi.com",
-  phone: { display: "0700 14 400", href: "tel:070014400" }, // Confirmed by client.
+  // Number for every call link and call button (client, 4 Dec 2026). Replaces the generic 0700 14 400 everywhere on the site.
+  phone: { display: "+359 888 708 513", href: "tel:+359888708513" },
   facebook: "https://www.facebook.com/img.engineering.ltd/", // Supplied by client, 2 Nov 2026.
   email: "office@imgengi.com" as string | null, // Confirmed by client, 2 Nov 2026.
   hours: {

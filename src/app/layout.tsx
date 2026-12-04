@@ -1,3 +1,4 @@
+import { indexable } from "@/lib/launch";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 // Self-hosted fonts with Cyrillic + Latin subsets (loaded per unicode-range). PROVISIONAL choice.
@@ -23,8 +24,8 @@ export const metadata: Metadata = {
   description:
     "Проектиране, доставка, монтаж и поддръжка на отоплителни, климатични и вентилационни системи за дома и бизнеса. IMG Engineering, София.",
   applicationName: "IMG Engineering",
-  // PROTOTYPE: keep out of search indexes until launch. Flip to index:true at go-live.
-  robots: { index: false, follow: false },
+  // Hidden from search engines until launch: see src/lib/launch.ts (SITE_INDEXABLE).
+  robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {
     type: "website",
     locale: "bg_BG",
