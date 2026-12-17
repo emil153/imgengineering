@@ -8,6 +8,8 @@ import { legacyRedirects } from "./src/content/redirects";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Self-contained server build for Superhosting (cPanel » Setup Node.js App). Vercel ignores it.
+  output: "standalone",
   trailingSlash: true,
   poweredByHeader: false,
   images: {
@@ -19,8 +21,8 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      // The *.vercel.app address must never compete with imgengi.com in search results.
-      { source: "/:path*", has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // Only imgengi.com may be indexed: staging (new.imgengi.com), *.vercel.app and any other host get noindex.
+      { source: "/:path*", missing: [{ type: "host", value: "imgengi.com" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
 };

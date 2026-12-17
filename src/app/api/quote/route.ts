@@ -54,7 +54,9 @@ export async function POST(req: NextRequest) {
   }
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
-  if (rateLimited(ip)) return respond(429, { ok: false, error: "rate_limited" });
+  // Without a client IP (e.g. a proxy that does not pass it on) every visitor would share one bucket,
+  // so the rate limit is skipped; the origin check, honeypot and fill-time checks still apply.
+  if (ip !== "unknown" && rateLimited(ip)) return respond(429, { ok: false, error: "rate_limited" });
 
   const result = validateQuote(fromFormData(fd));
   if (!result.ok) return respond(422, { ok: false, error: "validation", fields: result.errors as Record<string, string> });
