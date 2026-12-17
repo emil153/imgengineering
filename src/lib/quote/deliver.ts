@@ -1,4 +1,5 @@
 import { OFFER_OPTIONS, PROPERTY_OPTIONS_B2B, PROPERTY_OPTIONS_B2C, SERVICE_OPTIONS, labelOf, type QuoteData } from "./schema";
+import nodemailer, { type Transporter } from "nodemailer";
 import { company } from "@/content/site";
 
 /**
@@ -15,8 +16,21 @@ type ChannelResult = { channel: "email" | "webhook" | "confirmation"; ok: boolea
 
 const env = (k: string) => process.env[k]?.trim() || undefined;
 
+/** Email goes out through IMG's own mailbox (SMTP) when configured, otherwise through Brevo. */
+const smtpConfigured = () => Boolean(env("SMTP_HOST") && env("SMTP_USER") && env("SMTP_PASS"));
+const brevoConfigured = () => Boolean(env("BREVO_API_KEY") && env("QUOTE_SENDER_EMAIL"));
+const emailConfigured = () => smtpConfigured() || brevoConfigured();
+/** Sender address: QUOTE_SENDER_EMAIL, or the SMTP mailbox itself. */
+const senderEmail = () => env("QUOTE_SENDER_EMAIL") ?? env("SMTP_USER")!;
+/** Comma-separated list in QUOTE_NOTIFY_TO; every address gets each enquiry. */
+const notifyTo = () =>
+  (env("QUOTE_NOTIFY_TO") ?? "office@imgengi.com")
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
+
 export function deliveryConfigured() {
-  return Boolean((env("BREVO_API_KEY") && env("QUOTE_SENDER_EMAIL")) || env("QUOTE_WEBHOOK_URL"));
+  return Boolean(emailConfigured() || env("QUOTE_WEBHOOK_URL"));
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -86,16 +100,70 @@ async function brevoSend(payload: object): Promise<{ ok: boolean; status: number
   }
 }
 
+type Mail = {
+  fromName: string;
+  to: { email: string; name?: string }[];
+  replyTo?: { email: string; name?: string };
+  subject: string;
+  html: string;
+  text?: string;
+  tags: string[];
+};
+
+let transporter: Transporter | null = null;
+
+/** SMTP through a mailbox at the hosting provider (e.g. office@imgengi.com at Superhosting). Free, no third party. */
+async function smtpSend(m: Mail): Promise<{ ok: boolean; status: number; error?: string }> {
+  try {
+    if (!transporter) {
+      const port = Number(env("SMTP_PORT") ?? 465);
+      transporter = nodemailer.createTransport({
+        host: env("SMTP_HOST"),
+        port,
+        secure: env("SMTP_SECURE") ? env("SMTP_SECURE") === "true" : port === 465,
+        auth: { user: env("SMTP_USER"), pass: env("SMTP_PASS") },
+        connectionTimeout: 10_000,
+        greetingTimeout: 10_000,
+        socketTimeout: 15_000,
+      });
+    }
+    await transporter.sendMail({
+      from: { name: m.fromName, address: senderEmail() },
+      to: m.to.map((t) => (t.name ? { name: t.name, address: t.email } : t.email)),
+      ...(m.replyTo ? { replyTo: m.replyTo.name ? { name: m.replyTo.name, address: m.replyTo.email } : m.replyTo.email } : {}),
+      subject: m.subject,
+      html: m.html,
+      ...(m.text ? { text: m.text } : {}),
+    });
+    return { ok: true, status: 250 };
+  } catch (e) {
+    transporter = null; // reconnect next time
+    return { ok: false, status: 0, error: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+function sendMail(m: Mail) {
+  if (smtpConfigured()) return smtpSend(m);
+  return brevoSend({
+    sender: { email: senderEmail(), name: m.fromName },
+    to: m.to,
+    ...(m.replyTo ? { replyTo: m.replyTo } : {}),
+    subject: m.subject,
+    htmlContent: m.html,
+    ...(m.text ? { textContent: m.text } : {}),
+    tags: m.tags,
+  });
+}
+
 async function sendNotification(lead: Lead): Promise<ChannelResult | null> {
-  if (!env("BREVO_API_KEY") || !env("QUOTE_SENDER_EMAIL")) return null;
-  const to = (env("QUOTE_NOTIFY_TO") ?? "office@imgengi.com").split(",").map((e) => ({ email: e.trim() }));
-  const r = await brevoSend({
-    sender: { email: env("QUOTE_SENDER_EMAIL"), name: env("QUOTE_SENDER_NAME") ?? "Сайт IMG Engineering" },
-    to,
+  if (!emailConfigured()) return null;
+  const r = await sendMail({
+    fromName: env("QUOTE_SENDER_NAME") ?? "Сайт IMG Engineering",
+    to: notifyTo().map((email) => ({ email })),
     ...(lead.email ? { replyTo: { email: lead.email, name: lead.name } } : {}),
     subject: subject(lead),
-    htmlContent: notificationHtml(lead),
-    textContent: notificationText(lead),
+    html: notificationHtml(lead),
+    text: notificationText(lead),
     tags: ["quote-request", lead.audience],
   });
   return { channel: "email", ...r };
@@ -103,19 +171,19 @@ async function sendNotification(lead: Lead): Promise<ChannelResult | null> {
 
 /** Optional confirmation to the visitor (QUOTE_SEND_CONFIRMATION=true). Never blocks success. */
 async function sendConfirmation(lead: Lead): Promise<ChannelResult | null> {
-  if (env("QUOTE_SEND_CONFIRMATION") !== "true" || !lead.email || !env("BREVO_API_KEY") || !env("QUOTE_SENDER_EMAIL")) return null;
+  if (env("QUOTE_SEND_CONFIRMATION") !== "true" || !lead.email || !emailConfigured()) return null;
   const html = `<!doctype html><html lang="bg"><body style="margin:0;padding:24px;font:15px/1.6 Arial,sans-serif;color:#000">
 <p>Здравейте, ${esc(lead.name)},</p>
 <p>Благодарим ви за запитването. Получихме го и наш специалист ще се свърже с вас, за да уточни детайлите.</p>
 <p>Ако искате да добавите информация, отговорете на този имейл или се обадете на ${esc(company.phone.display)} (понеделник – петък, 8:30 – 17:30).</p>
 <p>Поздрави,<br>IMG Engineering</p>
 <p style="font-size:12px;color:#54595f">Номер на запитването: ${esc(lead.id)}</p></body></html>`;
-  const r = await brevoSend({
-    sender: { email: env("QUOTE_SENDER_EMAIL"), name: "IMG Engineering" },
+  const r = await sendMail({
+    fromName: "IMG Engineering",
     to: [{ email: lead.email, name: lead.name }],
-    replyTo: { email: (env("QUOTE_NOTIFY_TO") ?? "office@imgengi.com").split(",")[0].trim() },
+    replyTo: { email: notifyTo()[0] },
     subject: "Получихме вашето запитване · IMG Engineering",
-    htmlContent: html,
+    html,
     tags: ["quote-confirmation"],
   });
   return { channel: "confirmation", ...r };
