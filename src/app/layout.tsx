@@ -13,6 +13,7 @@ import { Header, MobileActionBar, UtilityBar } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { HeaderScroll } from "@/components/HeaderScroll";
 import { OfferBanner } from "@/components/OfferBanner";
+import { RouteMemory } from "@/components/RouteMemory";
 import { RevealObserver } from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <HeaderScroll />
         <RevealObserver />
+        <RouteMemory />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>

@@ -100,6 +100,8 @@ type QuoteFormProps = {
 export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете запитване", freeVisitDefault = false, serviceDefault }: QuoteFormProps = {}) {
   const formRef = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
+  /** Page the visitor came from, worked out once when the form appears. */
+  const cameFromRef = useRef("");
   const successRef = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -112,7 +114,17 @@ export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете
     const form = formRef.current;
     if (!form) return;
     (form.elements.namedItem("t") as HTMLInputElement).value = String(Date.now());
-    (form.elements.namedItem("page") as HTMLInputElement).value = document.referrer ? new URL(document.referrer).pathname : "";
+    // Where the visitor came from: the previous page inside the site, else the referring site (e.g. google.com).
+    // RouteMemory may not have run yet for this page: then __imgCurrPath still holds the page we came from.
+    const here = window.location.pathname;
+    let cameFrom = (window.__imgCurrPath && window.__imgCurrPath !== here ? window.__imgCurrPath : window.__imgPrevPath !== here ? window.__imgPrevPath : "") ?? "";
+    if (!cameFrom && document.referrer) {
+      const ref = new URL(document.referrer);
+      cameFrom = ref.origin === window.location.origin ? ref.pathname : ref.hostname.replace(/^www\./, "");
+    }
+    cameFromRef.current = cameFrom.slice(0, 200);
+    (form.elements.namedItem("page") as HTMLInputElement).value = cameFromRef.current;
+    (form.elements.namedItem("form") as HTMLInputElement).value = window.location.pathname;
     const q = new URLSearchParams(window.location.search);
     const za = q.get("za");
     const audience = za === "biznes" ? "b2b" : za === "doma" ? "b2c" : null;
@@ -150,6 +162,9 @@ export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете
     event.preventDefault();
     const form = event.currentTarget;
     const fd = new FormData(form);
+    // Set at send time too, so a re-render that resets the hidden fields can't lose them.
+    if (cameFromRef.current) fd.set("page", cameFromRef.current);
+    fd.set("form", window.location.pathname);
     const check = validateQuote(fromFormData(fd));
     if (!check.ok) {
       setErrors(check.errors);
@@ -230,6 +245,7 @@ export function QuoteForm({ offer: fixedOffer, submitLabel = "Изпратете
     >
       <input type="hidden" name="t" defaultValue="0" />
       <input type="hidden" name="page" defaultValue="" />
+      <input type="hidden" name="form" defaultValue="" />
       <input type="hidden" name="offer" value={offer ?? ""} readOnly />
       {/* Honeypot: hidden from people and assistive tech, attractive to bots. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">

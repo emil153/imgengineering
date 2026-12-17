@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { formPath } from "@/lib/quote/forms";
 import { deliverLead, deliveryConfigured, type Lead } from "@/lib/quote/deliver";
 import { rateLimited } from "@/lib/quote/rate-limit";
 import { fromFormData, validateQuote } from "@/lib/quote/schema";
@@ -70,7 +71,13 @@ export async function POST(req: NextRequest) {
     ...result.data,
     id: `Q-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`,
     receivedAt: new Date().toISOString(),
-    source: { page: String(fd.get("page") ?? "").slice(0, 200) || null, userAgent: req.headers.get("user-agent")?.slice(0, 200) ?? null },
+    source: {
+      // Page with the form: hidden field (set by the form's script), else the Referer of this POST (no-JS submit).
+      form: formPath(String(fd.get("form") ?? "")) ?? formPath(req.headers.get("referer")),
+      // Page the visitor came from before reaching the form.
+      page: String(fd.get("page") ?? "").slice(0, 200) || null,
+      userAgent: req.headers.get("user-agent")?.slice(0, 200) ?? null,
+    },
   };
 
   const { delivered, results } = await deliverLead(lead);

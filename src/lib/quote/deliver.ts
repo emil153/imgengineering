@@ -1,4 +1,5 @@
 import { OFFER_OPTIONS, PROPERTY_OPTIONS_B2B, PROPERTY_OPTIONS_B2C, SERVICE_OPTIONS, labelOf, type QuoteData } from "./schema";
+import { formName } from "./forms";
 import nodemailer, { type Transporter } from "nodemailer";
 import { company } from "@/content/site";
 
@@ -10,7 +11,7 @@ import { company } from "@/content/site";
  * If no channel is configured, the API refuses honestly (503) instead of pretending.
  */
 
-export type Lead = QuoteData & { id: string; receivedAt: string; source: { page: string | null; userAgent: string | null } };
+export type Lead = QuoteData & { id: string; receivedAt: string; source: { form: string | null; page: string | null; userAgent: string | null } };
 
 type ChannelResult = { channel: "email" | "webhook" | "confirmation"; ok: boolean; status?: number; error?: string };
 
@@ -38,6 +39,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 function rows(lead: Lead): [string, string][] {
   const props = lead.audience === "b2b" ? PROPERTY_OPTIONS_B2B : PROPERTY_OPTIONS_B2C;
   const r: [string, string | null][] = [
+    ["Форма", formName(lead.source.form)],
     ["Безплатен оглед / изчисление", lead.freeVisit ? "Да, клиентът желае" : null],
     ["Оферта", lead.offer ? labelOf(OFFER_OPTIONS, lead.offer) : null],
     ["Тип запитване", lead.audience === "b2b" ? "Бизнес обект" : "Дом"],
@@ -51,7 +53,7 @@ function rows(lead: Lead): [string, string][] {
     ["Местоположение", lead.location],
     ["Съобщение", lead.message],
     ["Съгласие за маркетинг", lead.marketingConsent ? "Да" : "Не"],
-    ["Изпратено от страница", lead.source.page],
+    ["Дошъл от страница", lead.source.page && lead.source.page !== lead.source.form ? lead.source.page : null],
     ["Номер на запитването", lead.id],
   ];
   return r.filter((x): x is [string, string] => Boolean(x[1]));
@@ -82,7 +84,9 @@ function subject(lead: Lead) {
   const who = lead.audience === "b2b" ? `Бизнес: ${lead.company}` : "Дом";
   const offer = lead.offer ? `[${labelOf(OFFER_OPTIONS, lead.offer)}] ` : "";
   const visit = lead.freeVisit ? "[Безплатен оглед] " : "";
-  return `${visit}${offer}Ново запитване (${who}) · ${labelOf(SERVICE_OPTIONS, lead.service)} · ${lead.location}`;
+  // Offer pages already carry the offer tag; other forms get their name.
+  const form = lead.offer ? "" : `[${formName(lead.source.form)}] `;
+  return `${visit}${offer}${form}Ново запитване (${who}) · ${labelOf(SERVICE_OPTIONS, lead.service)} · ${lead.location}`;
 }
 
 async function brevoSend(payload: object): Promise<{ ok: boolean; status: number; error?: string }> {
@@ -200,6 +204,7 @@ async function sendWebhook(lead: Lead): Promise<ChannelResult | null> {
       service: labelOf(SERVICE_OPTIONS, lead.service),
       propertyType: lead.propertyType ? labelOf(props, lead.propertyType) : null,
       offer: lead.offer ? labelOf(OFFER_OPTIONS, lead.offer) : null,
+      form: formName(lead.source.form),
     };
     const headers: Record<string, string> = { "content-type": "application/json" };
     // Optional shared secret: the Make.com scenario can filter out requests that do not carry it.
